@@ -2,7 +2,6 @@
 
 Two hosted `streamable-http` Model Context Protocol (MCP) tools running on Apify Pay-Per-Event (PPE) infrastructure. Both require zero local runtime installation and authenticate with Apify OAuth (or an `Authorization: Bearer` token supplied by the caller).
 
-> Verification status: Replace placeholder URLs before publication and verify both Apify Store pages return HTTP 200 (`Public`) in an incognito browser session.
 
 ## Overview
 
