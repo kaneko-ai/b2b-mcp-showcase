@@ -1,0 +1,102 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kaneko-ai/mcp-security-bloat-auditor",
+  "title": "MCP Server Security & Context Bloat Auditor",
+  "description": "Static MCP server security and context bloat audit for CI gates, batches, and agent onboarding.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/jp-bio-data/mcp-security-bloat-auditor-actor?utm_source=mcp_registry&utm_medium=directory&utm_campaign=dec25_b2b_launch",
+  "repository": {
+    "url": "https://github.com/kaneko-ai/b2b-mcp-showcase",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=jp-bio-data/mcp-security-bloat-auditor-actor",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token sent as a Bearer token. Pay-Per-Event charges bill to the owning Apify account.",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {apify_token}",
+          "variables": {
+            "apify_token": {
+              "description": "Apify API token with run permissions for the hosted Actor.",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "verification_status": "UNVERIFIED_OFFLINE",
+      "apify_owner_placeholder": "jp-bio-data",
+      "pricing_ppe_usd": {
+        "actor_start": 0.005,
+        "mcp_server_audit": 0.03,
+        "zero_charge_threshold": 0.035,
+        "x402_supported": true
+      },
+      "b2b_recurring_paid_workflows": [
+        "CI/CD pull-request gating: audit customServers tools/list exports on every PR ($0.005 actor-start + $0.030 mcp-server-audit; 10 servers/PR x 25 PRs/day x 22 workdays = $167.75/month).",
+        "Scheduled nightly rug-pull batch + Apify Webhook: re-audit 100 approved MCP servers daily ($3.005/run, $90.15/month; $0.000 in Actor events on rejected/empty runs)."
+      ],
+      "disclaimer": "Automated static/heuristic audit only; does not guarantee complete security or compliance.",
+      "companion_server_manifest": {
+        "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        "name": "io.github.kaneko-ai/sec-edgar-saas-metrics",
+        "title": "SEC EDGAR 10-K XBRL Financial Data Extractor",
+        "description": "SEC EDGAR 10-K XBRL GAAP SaaS metrics as JSON for FinOps batches, with named uncharged errors.",
+        "version": "1.0.0",
+        "websiteUrl": "https://apify.com/jp-bio-data/sec-edgar-saas-metrics-actor?utm_source=mcp_registry&utm_medium=directory&utm_campaign=dec25_b2b_launch",
+        "repository": {
+          "url": "https://github.com/kaneko-ai/b2b-mcp-showcase",
+          "source": "github"
+        },
+        "remotes": [
+          {
+            "type": "streamable-http",
+            "url": "https://mcp.apify.com/?tools=jp-bio-data/sec-edgar-saas-metrics-actor",
+            "headers": [
+              {
+                "name": "Authorization",
+                "description": "Apify API token sent as a Bearer token. Pay-Per-Event charges bill to the owning Apify account.",
+                "isRequired": true,
+                "isSecret": true,
+                "value": "Bearer {apify_token}",
+                "variables": {
+                  "apify_token": {
+                    "description": "Apify API token with run permissions for the hosted Actor.",
+                    "isRequired": true,
+                    "isSecret": true
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "_meta": {
+          "io.modelcontextprotocol.registry/publisher-provided": {
+            "verification_status": "UNVERIFIED_OFFLINE",
+            "apify_owner_placeholder": "jp-bio-data",
+            "pricing_ppe_usd": {
+              "actor_start": 0.005,
+              "company_filing_metrics": 0.04,
+              "zero_charge_threshold": 0.045,
+              "x402_supported": true
+            },
+            "b2b_recurring_paid_workflows": [
+              "Scheduled FinOps peer-benchmark batch + Apify Webhook: pull all 10 supported CIKs ($0.005 actor-start + $0.040 company-filing-metrics; $0.405/run, 20 runs/day x 30 days = $243.00/month).",
+              "CI/CD deterministic schema contract testing: pass liveEdgar=false for offline 10-K snapshot checks ($0.085 for 2 tickers; 300 CI runs/month = $25.50/month)."
+            ],
+            "disclaimer": "Not financial or investment advice. For informational and research purposes only."
+          }
+        }
+      }
+    }
+  }
+}
